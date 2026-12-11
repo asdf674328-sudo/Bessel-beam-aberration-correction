@@ -1,0 +1,69 @@
+{
+  "metric_contract_id": "cnn-compensation-quality-metrics-v1",
+  "spec_version": "cnn_compensation_quality_metrics_contract_v1",
+  "analysis_mode": "offline",
+  "source_semantics": {
+    "before": "zero_phase_diversity_channel_before_correction",
+    "after": "one_shot_cnn_corrected_frame",
+    "reference_is_before": false,
+    "require_same_frozen_carrier": true
+  },
+  "geometry": {
+    "target_center_xy_px": [2047.5, 1499.5],
+    "center_coordinate_convention": "x_column_y_row",
+    "morphology_center": "per_frame_main_lobe_center",
+    "throughput_center": "frozen_batch_crop_center",
+    "frozen_crop_size_px": 1024,
+    "analysis_radius_px": 200,
+    "symmetry_radius_px": 180,
+    "background_annulus_inner_radius_px": 250,
+    "background_annulus_outer_radius_px": 350
+  },
+  "radial_profile": {
+    "binning": "floor_euclidean_radius_px",
+    "smoothing": "uniform_moving_average_same",
+    "smoothing_width_px": 5
+  },
+  "peak_finding": {
+    "main_peak_search_radius_px": 20,
+    "minimum_skip_after_main_peak_px": 2,
+    "minimum_prominence_normalized": 0.005,
+    "minimum_distance_px": 5,
+    "sidelobe_skip_after_first_minimum_px": 2,
+    "sidelobe_prominence_normalized": 0.005,
+    "sidelobe_distance_px": 7,
+    "sidelobe_count": 3
+  },
+  "fits": {
+    "j0_squared": {
+      "equation": "I(r)=A*J0(k_r*r)^2+B",
+      "initial": [1.0, "2.4048255577/first_minimum_radius_px", 0.0],
+      "lower_bounds": [0.0, 0.001, 0.0],
+      "upper_bounds": [2.0, 1.0, 0.5]
+    },
+    "bessel_gauss": {
+      "equation": "I(r)=A*J0(k_r*r)^2*exp(-2*(r/w)^2)+B",
+      "initial": [1.0, "2.4048255577/first_minimum_radius_px", 180.0, 0.0],
+      "lower_bounds": [0.0, 0.001, 20.0, 0.0],
+      "upper_bounds": [2.0, 1.0, 2000.0, 0.5]
+    }
+  },
+  "metrics": {
+    "fwhm_diameter_px": "lower_is_narrower_report_separately",
+    "circular_symmetry_error": "lower_is_better",
+    "circular_symmetry_score": "higher_is_better",
+    "sidelobe_peak_to_main_ratio": "lower_is_better",
+    "first_minimum_radius_px": "reported_geometry",
+    "main_lobe_energy_fraction": "higher_is_better",
+    "j0_squared_r_squared": "higher_is_better",
+    "j0_squared_nrmse": "lower_is_better",
+    "bessel_gauss_r_squared": "higher_is_better",
+    "bessel_gauss_nrmse": "lower_is_better",
+    "relative_throughput_after_over_before": "reported_separately_from_mode_quality",
+    "center_errors_px": "reported_position_diagnostics"
+  },
+  "aggregation": {
+    "composite_score_enabled": false,
+    "reason": "Formal v1 preserves the multi-metric tradeoff without weights"
+  }
+}

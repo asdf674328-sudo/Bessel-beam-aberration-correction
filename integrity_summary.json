@@ -1,0 +1,30 @@
+{
+  "training": {
+    "samples": 4726,
+    "image_bytes": 14867315456,
+    "max_image_bytes": 3145856,
+    "manifest_bytes": 1316463,
+    "source_catalog_sha256": "836ca80b9e986466d940b87c3c0268c70480e41d916a5f5f6ae14f1deb199cbe"
+  },
+  "validation": {
+    "samples": 100,
+    "image_bytes": 314585600,
+    "max_image_bytes": 3145856,
+    "manifest_bytes": 29001,
+    "source_catalog_sha256": "158fe523fe566bb5e4a5cd4c31925e4ee82bca4fbe7687f24725b4cebdda786d"
+  },
+  "configuration_comparison": {
+    "samples": 100,
+    "image_bytes": 314585600,
+    "max_image_bytes": 3145856,
+    "manifest_bytes": 28358,
+    "source_catalog_sha256": "148223d0dcf6cb67defa787edd5e443fd6f564afeed5d69cd708cf0488952cc7"
+  },
+  "independent_test": {
+    "samples": 100,
+    "image_bytes": 314585600,
+    "max_image_bytes": 3145856,
+    "manifest_bytes": 29450,
+    "source_catalog_sha256": "c911c7d9aec07811ced96a4c4b1130b1e056cdceb44ed3b7fd19d99a08598527"
+  }
+}

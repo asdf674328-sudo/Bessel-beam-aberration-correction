@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Release data are distributed as assets, not ordinary Git objects.
+/datasets/
+*.npy
+*.npz
+*.zip
+/release_assets/
